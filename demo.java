@@ -7,6 +7,61 @@ class Date{
 	private int year;
 	private int month;
 	private int day; //day of month
+
+    public Date(){
+		this(1970,1,1);
+	}
+	public Date(int year, int month, int day){
+		setDate(year,month,day);
+	}
+	public Date(Date date){
+		this(date.year, date.month, date.day);		
+	}
+	public void setYear(int year){
+		this.year=year;
+	}
+	public void setMonth(int month){
+		this.month=month;
+	}
+	public void setDay(int day){
+		this.day=day;
+	}
+	public int getYear(){
+		return year;
+	}
+	public int getMonth(){
+		return month;
+	}
+	public int getDay(){
+		return day;
+	}
+	public void setDate(int year, int month, int day){
+		setYear(year);//this.year=year;	
+		setMonth(month);
+		setDay(day);
+	}
+	public void printDate(){
+		System.out.println(year+"-"+month+"-"+day);	
+	}
+	public void set(Date date){
+		//setDate(date.year, date.month, date.day);
+		set(YEAR,date.year);
+		set(MONTH,date.month);
+		set(DAY,date.day);
+	}
+	public void set(int field, int value){
+		switch(field){
+			case YEAR	:year=value;break;
+			case MONTH	:month=value;break;
+			case DAY	:day=value;break;
+			default	://Error Handling
+		}
+	}
+	public static Date getDateInstance(){
+		LocalDate dNow=LocalDate.now();
+		Date date=new Date(dNow.getYear(),dNow.getMonth().getValue(),dNow.getDayOfMonth());
+		return date;
+	}
 }	
 
 class Demo{
